@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoodMeal AI - Personalized Meal Recommendations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #0066cc;
+            --dark-blue: #003d7a;
+            --cyber-blue: #00b4ff;
+        }
+        .gradient-primary { background: linear-gradient(135deg, var(--primary-blue), var(--cyber-blue)); }
+        .gradient-secondary { background: linear-gradient(135deg, var(--dark-blue), var(--primary-blue)); }
+        .mood-option input[type="radio"]:checked + label {
+            border-color: var(--primary-blue) !important;
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.1), rgba(0, 180, 255, 0.1)) !important;
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <header>
+        <nav class="gradient-primary text-white py-6 shadow-lg">
+            <div class="max-w-6xl mx-auto px-8 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-brain text-3xl"></i>
+                    <span class="text-2xl font-bold">MoodMeal AI</span>
+                </div>
+                <div class="text-lg opacity-90">Smart Meals for Every Mood</div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-8">
+        <section class="text-center py-12">
+            <h1 class="text-5xl font-bold text-gray-800 mb-4">Discover Your Perfect Meal</h1>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto mb-8">
+                Let AI create personalized meal recommendations based on your current mood, available ingredients, and dietary needs.
+            </p>
+            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg inline-block">
+                <i class="fas fa-rocket mr-2"></i>
+                <strong>Beta Version Live!</strong> Ready for testing and feedback.
+            </div>
+        </section>
+
+        <section class="bg-white rounded-2xl shadow-xl overflow-hidden mb-8">
+            <div class="gradient-secondary text-white p-8 text-center">
+                <h2 class="text-2xl font-semibold mb-2">
+                    <i class="fas fa-utensils mr-3"></i>Tell Us About Your Current State
+                </h2>
+                <p>Fill out the form below and let our AI suggest the perfect meal for you</p>
+            </div>
+
+            <form id="moodMealForm" class="p-8 space-y-8">
+                <div>
+                    <label class="flex items-center gap-3 text-lg font-semibold text-gray-800 mb-6">
+                        <i class="fas fa-heart text-blue-600"></i> How are you feeling right now?
+                    </label>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="mood-option">
+                            <input type="radio" name="mood" value="sluggish" id="mood-sluggish" class="hidden">
+                            <label for="mood-sluggish" class="block p-6 border-2 border-gray-200 rounded-lg text-center cursor-pointer hover:border-blue-400 transition-all">
+                                <i class="fas fa-bed text-4xl text-blue-600 mb-3 block"></i>
+                                <span class="font-semibold block text-lg">Sluggish/Tired</span>
+                                <small class="text-gray-500">Need an energy boost</small>
+                            </label>
+                        </div>
+                        <div class="mood-option">
+                            <input type="radio" name="mood" value="stressed" id="mood-stressed" class="hidden">
+                            <label for="mood-stressed" class="block p-6 border-2 border-gray-200 rounded-lg text-center cursor-pointer hover:border-blue-400 transition-all">
+                                <i class="fas fa-brain text-4xl text-blue-600 mb-3 block"></i>
+                                <span class="font-semibold block text-lg">Stressed/Anxious</span>
+                                <small class="text-gray-500">Need comfort & calm</small>
+                            </label>
+                        </div>
+                        <div class="mood-option">
+                            <input type="radio" name="mood" value="energetic" id="mood-energetic" class="hidden">
+                            <label for="mood-energetic" class="block p-6 border-2 border-gray-200 rounded-lg text-center cursor-pointer hover:border-blue-400 transition-all">
+                                <i class="fas fa-bolt text-4xl text-blue-600 mb-3 block"></i>
+                                <span class="font-semibold block text-lg">Energetic</span>
+                                <small class="text-gray-500">Want to maintain energy</small>
+                            </label>
+                        </div>
+                        <div class="mood-option">
+                            <input type="radio" name="mood" value="happy" id="mood-happy" class="hidden">
+                            <label for="mood-happy" class="block p-6 border-2 border-gray-200 rounded-lg text-center cursor-pointer hover:border-blue-400 transition-all">
+                                <i class="fas fa-smile text-4xl text-blue-600 mb-3 block"></i>
+                                <span class="font-semibold block text-lg">Happy/Content</span>
+                                <small class="text-gray-500">Feeling great</small>
+                            </label>
+                        </div>
+                        <div class="mood-option">
+                            <input type="radio" name="mood" value="sick" id="mood-sick" class="hidden">
+                            <label for="mood-sick" class="block p-6 border-2 border-gray-200 rounded-lg text-center cursor-pointer hover:border-blue-400 transition-all">
+                                <i class="fas fa-thermometer-half text-4xl text-blue-600 mb-3 block"></i>
+                                <span class="font-semibold block text-lg">Unwell</span>
+                                <small class="text-gray-500">Need healing foods</small>
+                            </label>
+                        </div>
+                        <div class="mood-option">
+                            <input type="radio" name="mood" value="focused" id="mood-focused" class="hidden">
+                            <label for="mood-focused" class="block p-6 border-2 border-gray-200 rounded-lg text-center cursor-pointer hover:border-blue-400 transition-all">
+                                <i class="fas fa-crosshairs text-4xl text-blue-600 mb-3 block"></i>
+                                <span class="font-semibold block text-lg">Need Focus</span>
+                                <small class="text-gray-500">Brain food required</small>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="flex items-center gap-3 text-lg font-semibold text-gray-800 mb-4">
+                        <i class="fas fa-users text-blue-600"></i> How many people are you cooking for?
+                    </label>
+                    <div class="flex items-center gap-4 bg-gray-50 p-6 rounded-lg">
+                        <input type="range" id="servingSize" name="servingSize" min="1" max="8" value="2" class="flex-1 h-3 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                        <div class="gradient-primary text-white px-6 py-3 rounded-lg font-semibold min-w-[100px] text-center text-lg">
+                            <span id="servingDisplay">2</span> people
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="flex items-center gap-3 text-lg font-semibold text-gray-800 mb-4">
+                        <i class="fas fa-shopping-basket text-blue-600"></i> What ingredients do you have available?
+                    </label>
+                    <div class="flex gap-3 mb-4">
+                        <input type="text" id="ingredientInput" placeholder="Type an ingredient and press Enter..." class="flex-1 p-4 border-2 border-gray-200 rounded-lg focus:border-blue-400 outline-none text-lg">
+                        <button type="button" id="addIngredientBtn" class="gradient-primary text-white px-8 py-4 rounded-lg font-medium hover:opacity-90 transition-all">
+                            <i class="fas fa-plus mr-2"></i>Add
+                        </button>
+                    </div>
+                    <div id="selectedIngredients" class="min-h-[120px] bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg p-6 flex flex-wrap gap-3">
+                        <div class="ingredients-placeholder w-full text-center text-gray-500 flex items-center justify-center gap-3 mt-8">
+                            <i class="fas fa-lightbulb text-2xl"></i>
+                            <span class="text-lg">Start typing ingredients you have at home...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center pt-6 border-t border-gray-200">
+                    <button type="submit" class="gradient-primary text-white px-10 py-5 rounded-lg text-xl font-semibold shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 min-w-[300px]" id="generateMealBtn">
+                        <span class="flex items-center justify-center gap-3">
+                            <i class="fas fa-magic text-xl"></i>
+                            Generate My Perfect Meal
+                        </span>
+                        <div class="btn-loading hidden">
+                            <i class="fas fa-spinner fa-spin mr-2"></i>
+                            Analyzing your mood and ingredients...
+                        </div>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section id="resultsSection" class="hidden">
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                <div class="gradient-primary text-white p-6 text-center">
+                    <h2 class="text-2xl font-semibold">
+                        <i class="fas fa-star mr-3"></i>Your AI-Generated Meal Recommendation
+                    </h2>
+                </div>
+                <div id="mealRecommendation" class="p-8">
+                    <!-- Results will appear here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="gradient-secondary text-white text-center py-8 mt-16">
+        <div class="max-w-4xl mx-auto px-4">
+            <p class="text-lg">&copy; 2024 MoodMeal AI - Powered by Axon Technologies</p>
+            <p class="mt-2 opacity-80">Smart Cybersecurity • Intelligent Nutrition</p>
+            <p class="mt-4 text-sm opacity-70">
+                Beta Version • Built with AI • Domain: moodmealai.com
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple ingredient database
+        const ingredients = [
+            'chicken', 'salmon', 'eggs', 'spinach', 'broccoli', 'avocado', 'quinoa', 'rice', 'pasta',
+            'tomatoes', 'onion', 'garlic', 'olive oil', 'cheese', 'yogurt', 'banana', 'berries',
+            'nuts', 'beans', 'lentils', 'carrots', 'bell pepper', 'mushrooms', 'sweet potato',
+            'ground beef', 'turkey', 'tofu', 'kale', 'cucumber', 'zucchini'
+        ];
+        
+        let selectedIngredients = [];
+        let currentMood = null;
+        let servingSize = 2;
+        
+        // Serving size slider
+        document.getElementById('servingSize').addEventListener('input', function(e) {
+            servingSize = parseInt(e.target.value);
+            document.getElementById('servingDisplay').textContent = servingSize;
+        });
+        
+        // Mood selection
+        document.querySelectorAll('input[name="mood"]').forEach(radio => {
+            radio.addEventListener('change', function(e) {
+                currentMood = e.target.value;
+            });
+        });
+        
+        // Ingredient handling
+        function addIngredient(ingredient) {
+            if (!selectedIngredients.includes(ingredient.toLowerCase())) {
+                selectedIngredients.push(ingredient.toLowerCase());
+                updateSelectedIngredients();
+            }
+            document.getElementById('ingredientInput').value = '';
+        }
+        
+        function removeIngredient(ingredient) {
+            selectedIngredients = selectedIngredients.filter(ing => ing !== ingredient);
+            updateSelectedIngredients();
+        }
+        
+        function updateSelectedIngredients() {
+            const container = document.getElementById('selectedIngredients');
+            
+            if (selectedIngredients.length === 0) {
+                container.innerHTML = `
+                    <div class="ingredients-placeholder w-full text-center text-gray-500 flex items-center justify-center gap-3 mt-8">
+                        <i class="fas fa-lightbulb text-2xl"></i>
+                        <span class="text-lg">Start typing ingredients you have at home...</span>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = selectedIngredients.map(ing => 
+                    `<span class="gradient-primary text-white px-4 py-2 rounded-full text-sm flex items-center gap-2 font-medium">
+                        ${ing}
+                        <button onclick="removeIngredient('${ing}')" class="hover:bg-white hover:bg-opacity-20 rounded-full w-5 h-5 flex items-center justify-center">
+                            <i class="fas fa-times text-xs"></i>
+                        </button>
+                    </span>`
+                ).join('');
+            }
+        }
+        
+        // Add ingredient button
+        document.getElementById('addIngredientBtn').addEventListener('click', function() {
+            const ingredient = document.getElementById('ingredientInput').value.trim();
+            if (ingredient) {
+                addIngredient(ingredient);
+            }
+        });
+        
+        // Enter key for ingredients
+        document.getElementById('ingredientInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const ingredient = e.target.value.trim();
+                if (ingredient) {
+                    addIngredient(ingredient);
+                }
+            }
+        });
+        
+        // Form submission
+        document.getElementById('moodMealForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!currentMood) {
+                alert('Please select how you\'re feeling!');
+                return;
+            }
+            
+            if (selectedIngredients.length === 0) {
+                alert('Please add at least one ingredient!');
+                return;
+            }
+            
+            generateMeal();
+        });
+        
+        function generateMeal() {
+            const btn = document.getElementById('generateMealBtn');
+            const btnText = btn.querySelector('span');
+            const btnLoading = btn.querySelector('.btn-loading');
+            
+            btnText.classList.add('hidden');
+            btnLoading.classList.remove('hidden');
+            
+            setTimeout(() => {
+                const meal = getMealForMood(currentMood, selectedIngredients, servingSize);
+                displayMeal(meal);
+                
+                btnText.classList.remove('hidden');
+                btnLoading.classList.add('hidden');
+                
+                document.getElementById('resultsSection').classList.remove('hidden');
+                document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+            }, 3000);
+        }
+        
+        function getMealForMood(mood, ingredients, servings) {
+            const moodMeals = {
+                sluggish: {
+                    name: "Energy-Boosting Power Bowl",
+                    description: "A nutrient-dense meal designed to combat fatigue and naturally boost your energy levels.",
+                    benefits: ["High in B-vitamins for energy metabolism", "Complex carbs for sustained fuel", "Iron for better oxygen transport"]
+                },
+                stressed: {
+                    name: "Calming Comfort Bowl",
+                    description: "A soothing meal with ingredients known to help reduce stress and promote relaxation.",
+                    benefits: ["Magnesium for muscle relaxation", "Omega-3s for brain health", "Tryptophan for natural calm"]
+                },
+                energetic: {
+                    name: "Sustained Energy Meal",
+                    description: "A balanced meal to help maintain your high energy levels throughout the day.",
+                    benefits: ["Balanced macronutrients", "Sustained energy release", "Rich in antioxidants"]
+                },
+                happy: {
+                    name: "Rainbow Celebration Bowl",
+                    description: "A colorful, vibrant meal that celebrates your good mood with fresh, bright flavors.",
+                    benefits: ["Colorful antioxidants", "Mood-supporting vitamins", "Fresh, vibrant nutrients"]
+                },
+                sick: {
+                    name: "Healing Recovery Meal",
+                    description: "A gentle, nourishing meal designed to support your immune system.",
+                    benefits: ["Immune system support", "Easy to digest", "Anti-inflammatory properties"]
+                },
+                focused: {
+                    name: "Brain-Boosting Focus Meal",
+                    description: "Rich in cognitive-enhancing nutrients to support mental clarity.",
+                    benefits: ["Omega-3s for brain health", "Antioxidants for cognitive protection", "Steady energy for focus"]
+                }
+            };
+            
+            const meal = moodMeals[mood];
+            return {
+                ...meal,
+                ingredients: ingredients.slice(0, 6),
+                servings: servings,
+                cookTime: "25-30 minutes"
+            };
+        }
+        
+        function displayMeal(meal) {
+            const html = `
+                <div class="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg p-8 mb-6">
+                    <h3 class="text-3xl font-bold text-gray-800 mb-3">${meal.name}</h3>
+                    <p class="text-gray-600 text-lg mb-4">${meal.description}</p>
+                    <div class="flex gap-6 text-sm text-blue-600 font-medium">
+                        <span><i class="fas fa-clock mr-1"></i> ${meal.cookTime}</span>
+                        <span><i class="fas fa-users mr-1"></i> ${meal.servings} people</span>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-gray-50 rounded-lg p-6">
+                        <h4 class="font-semibold text-gray-800 mb-4 flex items-center gap-2 text-lg">
+                            <i class="fas fa-shopping-basket text-blue-600"></i> Your Ingredients
+                        </h4>
+                        <div class="space-y-2">
+                            ${meal.ingredients.map(ing => `
+                                <div class="flex items-center gap-3 p-2">
+                                    <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                    <span class="capitalize">${ing}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 rounded-lg p-6">
+                        <h4 class="font-semibold text-gray-800 mb-4 flex items-center gap-2 text-lg">
+                            <i class="fas fa-heart text-blue-600"></i> Why This Helps Your Mood
+                        </h4>
+                        <div class="space-y-2">
+                            ${meal.benefits.map(benefit => `
+                                <div class="flex items-start gap-3 p-2">
+                                    <i class="fas fa-check text-green-500 mt-1"></i>
+                                    <span>${benefit}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gradient-primary text-white rounded-lg p-6 mt-8 text-center">
+                    <h4 class="font-semibold mb-3 text-xl">🎉 Recipe Generated Successfully!</h4>
+                    <p class="opacity-90">This is a beta version. Full cooking instructions and nutritional analysis coming soon!</p>
+                    <p class="mt-2 text-sm opacity-75">Share your feedback: What would make this more helpful?</p>
+                </div>
+            `;
+            
+            document.getElementById('mealRecommendation').innerHTML = html;
+        }
+    </script>
+</body>
+</html>
